@@ -1,0 +1,53 @@
+# electron-builder configuration for the DeepSeek Harness macOS desktop client.
+#
+# Signing and notarization are environment-driven so a developer without Apple
+# credentials still produces a runnable (unsigned) DMG:
+#   - Signing: Developer ID Application cert in the keychain, or
+#     CSC_LINK / CSC_KEY_PASSWORD.
+#   - Notarization (built-in): APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, and
+#     APPLE_TEAM_ID. See README.md.
+
+appId: ai.deepseek.harness
+productName: DeepSeek Harness
+
+directories:
+  buildResources: build
+  output: dist
+
+# The Electron shell itself: the compiled main process only. The agent runtime
+# closure ships as extraResources (a plain directory, not asar) because the
+# child Node process has no asar support and must read and exec real files.
+files:
+  - lib/**/*
+  - package.json
+
+extraResources:
+  - from: runtime/staged
+    to: runtime
+
+asar: true
+
+mac:
+  category: public.app-category.developer-tools
+  # Builds for the host architecture by default; stage-runtime stages the
+  # matching Node binary. Cross-arch builds need `npm run stage` on that arch.
+  target:
+    - target: dmg
+    - target: zip
+  icon: build/icon.icns
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Built-in notarization (electron-builder >= 24). Set the three env vars.
+  notarize: true
+
+dmg:
+  title: DeepSeek Harness
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications

@@ -1,0 +1,25 @@
+{
+  "name": "@deepseek-ai/dsh-desktop",
+  "productName": "DeepSeek Harness",
+  "description": "macOS desktop client for DeepSeek Harness: an Electron shell that owns a local dsh web host and displays its loopback Web surface",
+  "version": "0.1.0-rc.5",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "lib/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "sync-runtime-manifest": "node scripts/sync-runtime-manifest.mjs",
+    "stage": "node scripts/stage-runtime.mjs",
+    "gen-icon": "bash scripts/gen-icon.sh",
+    "start": "npm run build && npm run stage && electron .",
+    "dist": "npm run build && npm run stage && electron-builder",
+    "dist:dir": "npm run build && npm run stage && electron-builder --dir"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^6.0.3"
+  }
+}

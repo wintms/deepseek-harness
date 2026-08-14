@@ -19,6 +19,9 @@ packages:
   # Deploy root of the single-exe build: a pure dependency manifest whose
   # closure is what the exe bundles and what the Python runtime distributes.
   - python/sdk-runtime
+  # Deploy root of the macOS desktop client: a pure dependency manifest whose
+  # pnpm-deployed closure (plus a bundled Node binary) is the packaged runtime.
+  - apps/desktop/runtime
 
 # Vendored framework packages keep their upstream semver ranges, while local
 # builds must resolve those matching names to this workspace's pinned sources.
@@ -53,6 +56,10 @@ allowBuilds:
   # The Python runtime deploy includes the reviewed workspace postinstall that
   # restores the executable bit on node-pty's macOS spawn helper.
   '@deepseek-ai/dsh-subprocess-local@file:packages/subprocess/subprocess-local': true
+  # Windows-installer helper pulled in by electron-builder; its install script
+  # only selects a 7z arch for Windows targets, which the macOS client never
+  # builds, so deny it.
+  electron-winstaller: false
 
 minimumReleaseAgeExclude:
   # Fresh pi-ai releases carry the model catalog updates that are the whole

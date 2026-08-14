@@ -1,0 +1,16 @@
+# Compiled main process.
+lib/
+
+# Local staging of the bundled runtime closure (built by `npm run stage`).
+runtime/staged/
+
+# electron-builder output.
+dist/
+
+# Generated app icon artifacts.
+build/icon.icns
+build/icon.iconset/
+build/icon.png
+
+# Local overrides.
+.env
